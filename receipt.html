@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Receipt | Hippie4U</title>
+<meta name="description" content="Hippie4U payment receipt.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f3f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14160f" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Receipt | Hippie4U">
+<meta property="og:description" content="Hippie4U payment receipt.">
+<meta property="og:image" content="assets/img/logo-512.jpg">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css"><link rel="stylesheet" href="assets/css/admin.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<main id="main" class="wrap receipt-page">
+  <div class="receipt-tools no-print">
+    <a class="btn btn-ghost btn-sm" id="back" href="index.html"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-prev"></use></svg>Back</a>
+    <button type="button" class="btn btn-primary btn-sm" id="print"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-print"></use></svg>Print or save as PDF</button>
+  </div>
+  <article class="receipt" id="receipt" aria-live="polite"><p class="r-error">Loading receipt...</p></article>
+</main>
+<script src="assets/js/receipt.js"></script>
+</body>
+</html>

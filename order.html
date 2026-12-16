@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your order | Hippie4U</title>
+<meta name="description" content="Your Hippie4U order.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f3f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14160f" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Your order | Hippie4U">
+<meta property="og:description" content="Your Hippie4U order.">
+<meta property="og:image" content="assets/img/logo-512.jpg">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <div class="nav-side">
+      <button type="button" class="icon-btn mob" data-menu-open aria-label="Open menu"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-menu"></use></svg></button>
+      <span class="desk" style="gap:28px"><a href="shop.html">Shop</a><a href="shoots.html">Editorials</a></span>
+    </div>
+    <a class="wordmark" href="index.html" aria-label="Hippie4U home">Hippie4U</a>
+    <div class="nav-side right">
+      <span class="desk"><a href="index.html#contact">Contact</a></span>
+      <button type="button" class="bag-btn" data-bag-open aria-label="Open bag"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-bag"></use></svg><span class="label">Bag</span><span class="count" aria-hidden="true">0</span></button>
+    </div>
+  </div>
+</header>
+<dialog class="menu" id="menu" aria-label="Menu">
+  <div class="wrap">
+    <div class="menu-head"><span></span><a class="wordmark" href="index.html">Hippie4U</a><button type="button" class="icon-btn" data-close aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-x"></use></svg></button></div>
+    <nav class="menu-links" aria-label="Mobile"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="shoots.html">Editorials</a><a href="index.html#contact">Contact</a></nav>
+    <div class="menu-foot"><a href="https://wa.me/260765653013" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-whatsapp"></use></svg>WhatsApp</a><a href="https://instagram.com/_hippie4u" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-instagram"></use></svg>Instagram</a></div>
+  </div>
+</dialog>
+
+<main id="main" class="wrap order-page" aria-live="polite">
+  <div id="order"><div class="order-head"><p class="kicker">Order</p><h1>Loading your order...</h1></div></div>
+</main>
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div><a class="wordmark" href="index.html">Hippie4U</a><p class="small" style="margin-top:10px">Hand-beaded jewellery from Zambia. &copy; <span id="year">2026</span></p></div>
+    <nav aria-label="Footer"><a href="shop.html">Shop</a><a href="shoots.html">Editorials</a><a href="index.html#contact">Contact</a></nav>
+    <div class="social"><a href="https://wa.me/260765653013" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-whatsapp"></use></svg>WhatsApp</a><a href="https://instagram.com/_hippie4u" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-instagram"></use></svg>@_hippie4u</a></div>
+  </div>
+</footer>
+<dialog class="drawer" id="bag" aria-labelledby="bag-title">
+  <div class="drawer-head"><h2 id="bag-title">Your bag</h2><button type="button" class="icon-btn" data-close aria-label="Close bag"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-x"></use></svg></button></div>
+  <div class="drawer-body"></div>
+  <div class="drawer-foot" hidden>
+    <div class="sum-row total"><span>Subtotal</span><strong id="bag-total">K0</strong></div>
+    <a class="btn btn-primary btn-block" href="checkout.html">Checkout<svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"></use></svg></a>
+    <p class="small" style="text-align:center">No account needed. Pay by mobile money after you order.</p>
+  </div>
+</dialog>
+<dialog class="quick" id="quick" aria-labelledby="quick-title">
+  <button type="button" class="icon-btn quick-close" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-x"></use></svg></button>
+  <div class="quick-grid">
+    <div class="quick-media"><img src="assets/img/products/shell-drop-earrings.jpg" alt="" width="800" height="1000"></div>
+    <div class="quick-info">
+      <p class="kicker quick-cat"></p>
+      <h2 id="quick-title"></h2>
+      <p class="quick-price"></p>
+      <p class="quick-desc"></p>
+      <button type="button" class="btn btn-primary quick-add" data-add=""><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-plus"></use></svg>Add to bag</button>
+      <button type="button" class="btn btn-ghost" data-bag-open>View bag</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="assets/js/site.js"></script><script src="assets/js/order.js"></script>
+</body>
+</html>

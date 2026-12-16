@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Admin | Hippie4U</title>
+<meta name="description" content="Hippie4U order admin.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f3f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14160f" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Admin | Hippie4U">
+<meta property="og:description" content="Hippie4U order admin.">
+<meta property="og:image" content="assets/img/logo-512.jpg">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css"><link rel="stylesheet" href="assets/css/admin.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<section class="login" id="login" hidden>
+  <form id="login-form">
+    <p class="wordmark">Hippie4U</p>
+    <h1>Orders admin</h1>
+    <div class="field"><label for="password">Password</label><input class="input" id="password" type="password" autocomplete="current-password" required></div>
+    <div class="notice bad" id="login-error" role="alert" hidden></div>
+    <button class="btn btn-primary btn-block" id="login-btn" type="submit">Sign in</button>
+  </form>
+</section>
+<div id="app" hidden>
+  <header class="a-top"><div class="wrap">
+    <div class="a-brand"><span class="wordmark">Hippie4U</span><span>Orders</span></div>
+    <div class="a-actions">
+      <button type="button" class="icon-btn" id="refresh" aria-label="Refresh"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-refresh"></use></svg></button>
+      <button type="button" class="icon-btn" id="open-settings" aria-label="Payment settings"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-gear"></use></svg></button>
+      <button type="button" class="icon-btn" id="signout" aria-label="Sign out"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-signout"></use></svg></button>
+    </div>
+  </div></header>
+  <main id="main" class="wrap a-main">
+    <div class="a-bar">
+      <div class="tabs" id="tabs" role="group" aria-label="Filter orders"></div>
+      <div class="a-search"><label for="search" class="sr-only">Search orders</label><input class="input" id="search" type="search" placeholder="Search ref, name, phone or transaction ID"></div>
+    </div>
+    <div class="list" id="list" aria-live="polite"></div>
+  </main>
+</div>
+<dialog class="detail" id="detail" aria-label="Order details"><div id="detail-body"></div></dialog>
+<dialog class="settings" id="settings" aria-labelledby="settings-title">
+  <form id="settings-form" class="form-stack">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h2 id="settings-title">Payment settings</h2><button type="button" class="icon-btn" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-x"></use></svg></button></div>
+    <div class="field"><label for="payment_details">How customers pay you</label><textarea class="input" id="payment_details" name="payment_details" maxlength="1000" rows="5" placeholder="e.g. Airtel Money: 097X XXX XXX (Name on account)"></textarea><span class="help">Shown on every order page. Include the network, number and the name on the account.</span></div>
+    <div class="field"><label for="pickup_details">Pickup details</label><textarea class="input" id="pickup_details" name="pickup_details" maxlength="500" rows="3"></textarea><span class="help">Where and when customers collect. Leave empty to share it on WhatsApp.</span></div>
+    <div class="field"><label for="delivery_fee">Delivery fee (K)</label><input class="input" id="delivery_fee" name="delivery_fee" inputmode="numeric" pattern="[0-9]*"><span class="help">Added to delivery orders. Use 0 to agree the fee on WhatsApp.</span></div>
+    <button class="btn btn-primary" type="submit">Save settings</button>
+  </form>
+</dialog>
+<div class="a-toast" id="admin-toast" role="status" popover="manual"></div>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>
