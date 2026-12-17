@@ -493,6 +493,7 @@ dialog[open]::backdrop { opacity: 1; }
   .story:nth-child(2) { grid-column: 8 / span 5; margin-top: 140px; }
   .story:nth-child(3) { grid-column: 2 / span 4; }
   .story:nth-child(4) { grid-column: 7 / span 6; margin-top: 72px; }
+  .story:nth-child(5) { grid-column: 3 / span 5; margin-top: 24px; }
 }
 .lookbook { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 .lookbook button { display: block; width: 100%; overflow: hidden; background: var(--paper-2); aspect-ratio: 3 / 4; border-radius: var(--photo); }
