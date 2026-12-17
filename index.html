@@ -13,7 +13,8 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="assets/img/hero-1.jpg">
+<link rel="preload" as="image" href="assets/img/hero-1-m.jpg" media="(max-width:899px)">
+<link rel="preload" as="image" href="assets/img/hero-1.jpg" media="(min-width:900px)">
 <link rel="stylesheet" href="assets/css/site.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -45,7 +46,7 @@
   <section class="hero" aria-roledescription="carousel" aria-label="Hippie4U highlights">
     <div class="hero-slides">
       <div class="slide slide-wide is-on" role="group" aria-roledescription="slide" aria-label="1 of 5">
-        <img class="slide-bg" src="assets/img/hero-1.jpg" alt="" width="2560" height="1440" fetchpriority="high" style="object-position:88% 50%">
+        <picture><source media="(max-width:899px)" srcset="assets/img/hero-1-m.jpg"><img class="slide-bg" src="assets/img/hero-1.jpg" alt="" width="1920" height="1080" fetchpriority="high" style="object-position:88% 50%"></picture>
         <div class="wrap slide-inner">
           <div class="slide-copy">
             <p class="kicker">Hand-beaded in Zambia</p>
@@ -53,7 +54,6 @@
             <p class="dek">Waist beads, body chains, shell earrings and bracelets, made to be wanted. Order without an account and pay by mobile money.</p>
             <div class="cover-ctas"><a class="btn btn-primary" href="shop.html">Shop the pieces</a><a class="btn btn-ghost" href="shoots.html">Read the editorials</a></div>
           </div>
-          <figure class="slide-photo"><img src="assets/img/hero-1.jpg" alt="Layered pearl and shell body top worn over a rust skirt" width="2560" height="1440" style="object-position:88% 50%"></figure>
         </div>
       </div>
     </div>

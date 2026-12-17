@@ -666,3 +666,21 @@ legend { font-family: var(--serif); font-size: 30px; padding: 0; margin-bottom: 
 .cw-c { grid-column: 6 / span 4; margin-top: -4%; }
 @media (hover: hover) and (pointer: fine) { .cowrie-photos button:hover img { transform: scale(1.03); } }
 @media (min-width: 900px) { .cowrie-grid { grid-template-columns: 5fr 7fr; gap: 64px; } }
+
+/* Touch: comfortable tap targets and no accidental zoom */
+@media (pointer: coarse) {
+  .wordmark { padding-block: 4px; }
+  .footer nav a, .footer .social a { display: inline-flex; align-items: center; min-height: 44px; }
+  .text-link { min-height: 44px; padding-block: 0 2px; align-items: center; }
+  .text-link, .btn, .chip, .icon-btn { touch-action: manipulation; }
+}
+input, select, textarea { font-size: max(16px, 1em); }
+
+/* Phones: keep the wide hero's face clear of the words */
+@media (max-width: 899px) {
+  .slide-wide .slide-inner { padding-bottom: max(36px, env(safe-area-inset-bottom)); }
+  .slide-wide .slide-copy { gap: 12px; }
+  .slide-wide .dek { font-size: 16px; line-height: 1.45; }
+  .slide-wide .cover-ctas { gap: 10px; }
+  .slide-wide::after { background: linear-gradient(to top, rgba(18, 14, 9, 0.88) 0%, rgba(18, 14, 9, 0.6) 40%, rgba(18, 14, 9, 0.05) 62%, rgba(18, 14, 9, 0.25) 100%); }
+}
