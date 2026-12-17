@@ -1,7 +1,8 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "hippie4u",
+  "name": "hippie4uu",
   "main": "src/worker.js",
+  "rules": [{ "type": "Text", "globs": ["**/*.sql"], "fallthrough": true }],
   "compatibility_date": "2026-12-01",
   "observability": { "enabled": true },
   "assets": {
@@ -10,7 +11,7 @@
     "not_found_handling": "404-page"
   },
   "d1_databases": [
-    { "binding": "DB", "database_name": "hippie4u", "database_id": "REPLACE_WITH_D1_DATABASE_ID", "migrations_dir": "migrations" }
+    { "binding": "DB", "database_name": "hippie4u", "migrations_dir": "migrations" }
   ],
   "r2_buckets": [
     { "binding": "PROOFS", "bucket_name": "hippie4u-proofs" }

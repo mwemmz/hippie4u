@@ -22,15 +22,11 @@ If the API is not reachable (for example the pages are opened on a plain static 
 
 Needs a free Cloudflare account and Node 20+.
 
-```sh
-npm ci
-npx wrangler login
-npx wrangler d1 create hippie4u          # copy the database_id it prints into wrangler.jsonc
-npx wrangler r2 bucket create hippie4u-proofs
-npm run db:migrate                       # creates the tables
-npx wrangler secret put ADMIN_PASSWORD   # at least 12 characters; use a long passphrase
-npm run deploy
-```
+The repo is connected to Cloudflare Workers Builds (Worker name `hippie4uu`), so every push to `main` deploys. On the first deploy Wrangler creates the D1 database `hippie4u` and the R2 bucket `hippie4u-proofs` by name (or connects to them if they already exist), and the Worker creates its tables on its first request.
+
+One thing has to be done by hand, once: in the Cloudflare dashboard open Workers & Pages > hippie4uu > Settings > Variables and Secrets, add a **Secret** named `ADMIN_PASSWORD` (at least 12 characters, a long passphrase is best) and deploy. Until it exists the admin refuses all sign-ins.
+
+To deploy from your own computer instead: `npm ci`, `npx wrangler login`, `npx wrangler secret put ADMIN_PASSWORD`, `npm run deploy`.
 
 Then open `/admin.html`, sign in, press the gear icon and fill in **How customers pay you** (network, number and the name on the account). Until that is filled in, order pages tell customers the details will come on WhatsApp.
 

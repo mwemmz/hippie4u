@@ -1,6 +1,7 @@
 // Hippie4U API: guest checkout, proof-of-payment upload, owner admin and receipts.
 // Static pages are served by Workers static assets; only /api/* reaches this code.
 import catalog from '../assets/data/catalog.json';
+import schemaSql from '../migrations/0001_init.sql';
 
 const PRODUCTS = new Map(catalog.products.filter((p) => p.img).map((p) => [p.id, p]));
 const MAX_PROOF_BYTES = 5 * 1024 * 1024;
@@ -478,6 +479,26 @@ async function adminSettings(req, env) {
   return json(await getSettings(env));
 }
 
+/* ---------------- schema ---------------- */
+
+// Creates the tables on first start so a fresh deploy works without a manual migration step.
+// The SQL is idempotent (IF NOT EXISTS / INSERT OR IGNORE), so running it again is harmless.
+let schemaReady = null;
+function ensureSchema(env) {
+  if (!schemaReady) {
+    schemaReady = (async () => {
+      const found = await env.DB.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'rate_limits'").first();
+      if (found) return;
+      const statements = schemaSql
+        .split('\n').filter((l) => !l.trim().startsWith('--')).join('\n')
+        .split(';').map((x) => x.trim()).filter(Boolean);
+      await env.DB.batch(statements.map((q) => env.DB.prepare(q)));
+      console.log(JSON.stringify({ event: 'schema_created' }));
+    })().catch((e) => { schemaReady = null; throw e; });
+  }
+  return schemaReady;
+}
+
 /* ---------------- router ---------------- */
 
 async function route(req, env) {
@@ -518,6 +539,7 @@ async function route(req, env) {
 export default {
   async fetch(req, env) {
     try {
+      await ensureSchema(env);
       return await route(req, env);
     } catch (e) {
       if (e instanceof HttpError) return json({ error: e.message }, e.status);

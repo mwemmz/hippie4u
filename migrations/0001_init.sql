@@ -1,5 +1,6 @@
--- Hippie4U orders, proof of payment and admin sessions
-CREATE TABLE orders (
+-- Hippie4U orders, proof of payment and admin sessions.
+-- Safe to run more than once: the Worker also applies it on first start.
+CREATE TABLE IF NOT EXISTS orders (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   ref TEXT NOT NULL UNIQUE,
   token_hash TEXT NOT NULL,
@@ -28,12 +29,12 @@ CREATE TABLE orders (
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL
 );
-CREATE INDEX idx_orders_status ON orders(status, created_at);
-CREATE INDEX idx_orders_proof ON orders(proof_sha256);
-CREATE INDEX idx_orders_txn ON orders(txn_ref);
+CREATE INDEX IF NOT EXISTS idx_orders_status ON orders(status, created_at);
+CREATE INDEX IF NOT EXISTS idx_orders_proof ON orders(proof_sha256);
+CREATE INDEX IF NOT EXISTS idx_orders_txn ON orders(txn_ref);
 
 -- Append-only history of everything that happens to an order
-CREATE TABLE order_events (
+CREATE TABLE IF NOT EXISTS order_events (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   order_id INTEGER NOT NULL REFERENCES orders(id),
   at TEXT NOT NULL,
@@ -41,21 +42,21 @@ CREATE TABLE order_events (
   type TEXT NOT NULL,
   note TEXT NOT NULL DEFAULT ''
 );
-CREATE INDEX idx_events_order ON order_events(order_id, id);
+CREATE INDEX IF NOT EXISTS idx_events_order ON order_events(order_id, id);
 
-CREATE TABLE settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
-INSERT INTO settings (key, value) VALUES ('payment_details', ''), ('pickup_details', ''), ('delivery_fee', '0');
+CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+INSERT OR IGNORE INTO settings (key, value) VALUES ('payment_details', ''), ('pickup_details', ''), ('delivery_fee', '0');
 
-CREATE TABLE counters (name TEXT PRIMARY KEY, value INTEGER NOT NULL);
-INSERT INTO counters (name, value) VALUES ('receipt', 0);
+CREATE TABLE IF NOT EXISTS counters (name TEXT PRIMARY KEY, value INTEGER NOT NULL);
+INSERT OR IGNORE INTO counters (name, value) VALUES ('receipt', 0);
 
-CREATE TABLE sessions (
+CREATE TABLE IF NOT EXISTS sessions (
   token_hash TEXT PRIMARY KEY,
   created_at TEXT NOT NULL,
   expires_at INTEGER NOT NULL
 );
 
-CREATE TABLE rate_limits (
+CREATE TABLE IF NOT EXISTS rate_limits (
   key TEXT PRIMARY KEY,
   count INTEGER NOT NULL,
   reset_at INTEGER NOT NULL
