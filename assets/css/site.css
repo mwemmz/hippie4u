@@ -12,8 +12,8 @@
 
 :root {
   color-scheme: light;
-  --cream: #f0e3cb;
-  --cream-2: #e4d2b0;
+  --cream: #f5ecd8;
+  --cream-2: #eadcc0;
   --blush: #efc9bb;
   --white: #fffcf7;
   --olive: #52583a;
@@ -77,13 +77,11 @@ p { margin: 0; }
 .tone-lilac { --paper: var(--lilac); --paper-2: #d9cde6; --ink-2: #5a5266; --line: rgba(60, 44, 80, 0.16); --line-strong: rgba(60, 44, 80, 0.32); background: var(--paper); color: var(--ink); }
 .tone-marigold { --paper: var(--marigold); --paper-2: #e8b44f; --ink-2: #4d3f1c; --line: rgba(60, 44, 10, 0.2); --line-strong: rgba(60, 44, 10, 0.4); background: var(--paper); color: var(--ink); }
 .tone-olive, .tone-deep {
-  --paper: var(--olive); --paper-2: #5f6645; --ink: #f6ecdb; --ink-2: #d6ccb5;
-  --line: rgba(246, 236, 219, 0.18); --line-strong: rgba(246, 236, 219, 0.38);
+  --paper: #d9dcc0; --paper-2: #cbd0ac; --ink: #262a1b; --ink-2: #565a43;
+  --line: rgba(38, 42, 27, 0.18); --line-strong: rgba(38, 42, 27, 0.36);
   background: var(--paper); color: var(--ink);
 }
-.tone-deep { --paper: var(--olive-deep); --paper-2: #3b412d; }
-.tone-olive .btn-primary, .tone-deep .btn-primary { background: var(--accent); color: var(--accent-ink); }
-@media (hover: hover) and (pointer: fine) { .tone-olive .btn-primary:not([disabled]):hover, .tone-deep .btn-primary:not([disabled]):hover { background: #ecb352; color: var(--accent-ink); } }
+.tone-deep { --paper: #e0e3cb; --paper-2: #d3d8b5; }
 .rounded-top, .rounded-bottom { border-radius: 0; }
 
 /* Hairline divider */
@@ -299,9 +297,9 @@ dialog[open]::backdrop { opacity: 1; }
 .hero-bar.is-on::after { animation: fill var(--dur) linear forwards; }
 @keyframes fill { to { width: 100%; } }
 .hero.paused .hero-bar.is-on::after, .hero.hold .hero-bar.is-on::after { animation-play-state: paused; }
-.hero-btns { display: flex; gap: 4px; margin-left: auto; }
-.hero-btns .icon-btn { color: #fff; border: 1px solid rgba(255, 255, 255, 0.4); width: 40px; height: 40px; }
-.hero-btns .icon-btn:hover { background: rgba(255, 255, 255, 0.16); }
+
+
+
 @media (prefers-reduced-motion: reduce) {
   .slide, .slide.is-on { transition: opacity 200ms ease; }
   .slide-bg, .slide.is-on .slide-bg { transform: none; transition: none; }
@@ -439,7 +437,7 @@ dialog[open]::backdrop { opacity: 1; }
 .contact-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
 @media (min-width: 900px) { .contact-grid { grid-template-columns: 1.1fr 1fr; align-items: end; } .contact-ctas { justify-content: flex-end; } }
 
-.footer { --paper: var(--olive-deep); --ink: #f6ecdb; --ink-2: #c9bfa6; background: var(--paper); color: var(--ink); padding-block: 64px max(40px, env(safe-area-inset-bottom)); font-size: 15px; }
+.footer { --paper: #d9dcc0; --ink: #262a1b; --ink-2: #565a43; background: var(--paper); color: var(--ink); padding-block: 64px max(40px, env(safe-area-inset-bottom)); font-size: 15px; }
 .footer .logo { width: 72px; height: 72px; border-radius: 50%; margin-bottom: 14px; }
 .footer-grid { display: grid; gap: 28px; }
 .footer .wordmark { font-size: 44px; }
@@ -634,3 +632,16 @@ legend { font-family: var(--serif); font-size: 30px; padding: 0; margin-bottom: 
   .zig-copy { padding-inline: clamp(40px, 7vw, 120px); }
 }
 @media (hover: hover) and (pointer: fine) { .zig-row:hover .zig-photo img { transform: scale(1.04); } }
+
+/* Yearning: a line that lights up word by word as you scroll to it */
+.yearn { padding-block: clamp(96px, 16vw, 220px); text-align: center; }
+.yearn .kicker { margin-bottom: clamp(24px, 4vw, 48px); }
+.yearn-line { font-family: var(--serif); font-size: clamp(44px, 8vw, 128px); line-height: 1.02; letter-spacing: -0.025em; max-width: 14ch; margin-inline: auto; text-wrap: balance; }
+.yearn-line span:nth-child(n+4) { font-style: italic; }
+.yearn-sub { margin: clamp(28px, 4vw, 56px) auto 0; max-width: 46ch; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .yearn-line span { opacity: 0.16; animation: lit linear both; animation-timeline: view(); animation-range: entry calc(30% + var(--w) * 3%) entry calc(70% + var(--w) * 3%); }
+    @keyframes lit { to { opacity: 1; } }
+  }
+}

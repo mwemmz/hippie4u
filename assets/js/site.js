@@ -303,7 +303,7 @@
   function initHero() {
     var h = $('.hero'); if (!h) return;
     var slides = $$('.slide', h), bars = $$('.hero-bar', h), n = slides.length, cur = 0;
-    var count = $('#hero-cur'), pause = $('#hero-pause');
+    var count = $('#hero-cur');
     function hydrate() { $$('img[data-src]', h).forEach(function (im) { im.src = im.dataset.src; im.removeAttribute('data-src'); }); }
     if (document.readyState === 'complete') hydrate(); else window.addEventListener('load', hydrate);
     function go(i) {
@@ -316,14 +316,6 @@
     bars.forEach(function (b, k) {
       b.addEventListener('click', function () { go(k); });
       b.addEventListener('animationend', function () { if (k === cur) go(cur + 1); });
-    });
-    $('#hero-prev').addEventListener('click', function () { go(cur - 1); });
-    $('#hero-next').addEventListener('click', function () { go(cur + 1); });
-    pause.addEventListener('click', function () {
-      var on = h.classList.toggle('paused');
-      pause.setAttribute('aria-pressed', on ? 'true' : 'false');
-      pause.setAttribute('aria-label', on ? 'Play slideshow' : 'Pause slideshow');
-      pause.firstElementChild.firstElementChild.setAttribute('href', 'assets/img/icons.svg#i-' + (on ? 'play' : 'pause'));
     });
     h.addEventListener('mouseenter', function () { h.classList.add('hold'); });
     h.addEventListener('mouseleave', function () { h.classList.remove('hold'); });
