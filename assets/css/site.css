@@ -12,8 +12,9 @@
 
 :root {
   color-scheme: light;
-  --cream: #f4e9d8;
-  --cream-2: #ecdcc4;
+  --cream: #e9d6b8;
+  --cream-2: #dcc49d;
+  --blush: #efc9bb;
   --white: #fffcf7;
   --olive: #52583a;
   --olive-deep: #2f3423;
@@ -72,7 +73,7 @@ p { margin: 0; }
 
 /* ---------- Colour-block sections ---------- */
 .tone-cream { --paper: var(--cream); --paper-2: var(--cream-2); background: var(--paper); color: var(--ink); }
-.tone-white { --paper: var(--white); --paper-2: #f3ebde; background: var(--paper); color: var(--ink); }
+.tone-white { --paper: var(--blush); --paper-2: #e4b3a2; --ink-2: #5a4137; --line: rgba(60, 30, 20, 0.16); --line-strong: rgba(60, 30, 20, 0.34); background: var(--paper); color: var(--ink); }
 .tone-lilac { --paper: var(--lilac); --paper-2: #d9cde6; --ink-2: #5a5266; --line: rgba(60, 44, 80, 0.16); --line-strong: rgba(60, 44, 80, 0.32); background: var(--paper); color: var(--ink); }
 .tone-marigold { --paper: var(--marigold); --paper-2: #e8b44f; --ink-2: #4d3f1c; --line: rgba(60, 44, 10, 0.2); --line-strong: rgba(60, 44, 10, 0.4); background: var(--paper); color: var(--ink); }
 .tone-olive, .tone-deep {
