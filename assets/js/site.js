@@ -299,6 +299,43 @@
     writeJSON(ORDERS_KEY, list.slice(0, 10));
   }
 
+  /* Hero slideshow: advances when the progress bar finishes; pauses on hover, focus or the pause button. */
+  function initHero() {
+    var h = $('.hero'); if (!h) return;
+    var slides = $$('.slide', h), bars = $$('.hero-bar', h), n = slides.length, cur = 0;
+    var count = $('#hero-cur'), pause = $('#hero-pause');
+    function hydrate() { $$('img[data-src]', h).forEach(function (im) { im.src = im.dataset.src; im.removeAttribute('data-src'); }); }
+    if (document.readyState === 'complete') hydrate(); else window.addEventListener('load', hydrate);
+    function go(i) {
+      cur = (i + n) % n;
+      slides.forEach(function (s, k) { s.classList.toggle('is-on', k === cur); s.inert = k !== cur; s.setAttribute('aria-hidden', k === cur ? 'false' : 'true'); });
+      bars.forEach(function (b, k) { b.classList.toggle('is-on', k === cur); b.classList.toggle('done', k < cur); });
+      if (count) count.textContent = ('0' + (cur + 1)).slice(-2);
+    }
+    slides.forEach(function (s, k) { s.inert = k !== 0; s.setAttribute('aria-hidden', k === 0 ? 'false' : 'true'); });
+    bars.forEach(function (b, k) {
+      b.addEventListener('click', function () { go(k); });
+      b.addEventListener('animationend', function () { if (k === cur) go(cur + 1); });
+    });
+    $('#hero-prev').addEventListener('click', function () { go(cur - 1); });
+    $('#hero-next').addEventListener('click', function () { go(cur + 1); });
+    pause.addEventListener('click', function () {
+      var on = h.classList.toggle('paused');
+      pause.setAttribute('aria-pressed', on ? 'true' : 'false');
+      pause.setAttribute('aria-label', on ? 'Play slideshow' : 'Pause slideshow');
+      pause.firstElementChild.firstElementChild.setAttribute('href', 'assets/img/icons.svg#i-' + (on ? 'play' : 'pause'));
+    });
+    h.addEventListener('mouseenter', function () { h.classList.add('hold'); });
+    h.addEventListener('mouseleave', function () { h.classList.remove('hold'); });
+    h.addEventListener('focusin', function () { h.classList.add('hold'); });
+    h.addEventListener('focusout', function () { h.classList.remove('hold'); });
+    h.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
+    var sx = null;
+    h.addEventListener('pointerdown', function (e) { sx = e.clientX; });
+    h.addEventListener('pointerup', function (e) { if (sx === null) return; var dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 60) go(dx < 0 ? cur + 1 : cur - 1); });
+  }
+  initHero();
+
   /* Home: nav sits clear over the hero photo, then turns solid once you scroll. */
   function initNav() {
     var nav = $('.nav');
