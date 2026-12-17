@@ -272,13 +272,8 @@ dialog[open]::backdrop { opacity: 1; }
   .slide:nth-child(even)::after { background: linear-gradient(270deg, rgba(18, 14, 9, 0.6) 0%, rgba(18, 14, 9, 0.25) 45%, rgba(18, 14, 9, 0) 70%); }
   .slide-inner { grid-template-columns: 1fr minmax(0, 0.8fr); align-content: stretch; align-items: center; column-gap: clamp(40px, 6vw, 96px); padding-top: calc(var(--nav-h) + 20px); padding-bottom: 104px; }
   .slide-copy { align-self: center; }
-  .slide-photo { display: block; margin: 0; height: 100%; max-height: 640px; justify-self: center; aspect-ratio: 4 / 5; overflow: hidden; opacity: 0;
-    /* feathered on every side so the photo melts into its own blurred background */
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent), linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
-    -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent), linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
-    mask-composite: intersect; }
-  .slide-photo img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.85) saturate(1.1); }
+  .slide-photo { display: block; margin: 0; height: 100%; max-height: 640px; justify-self: center; aspect-ratio: 4 / 5; overflow: hidden; opacity: 0; border-radius: var(--photo); box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.6); }
+  .slide-photo img { width: 100%; height: 100%; object-fit: cover; }
   .slide.is-on .slide-photo { animation: slidein-r 1100ms var(--ease-in-out) 150ms forwards; }
   .slide:nth-child(even) .slide-copy { order: 2; }
   .slide:nth-child(even) .slide-photo { order: 1; }
