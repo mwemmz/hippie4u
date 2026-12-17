@@ -85,7 +85,7 @@
 /* ---------- Receipt ---------- */
 .receipt-page { padding-block: 32px 80px; }
 .receipt-tools { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
-.receipt { position: relative; border-radius: 20px; max-width: 780px; margin-inline: auto; background: #fbfbf8; color: #15160f; padding: clamp(24px, 5vw, 56px); border: 1px solid rgba(21, 22, 15, 0.14); overflow: hidden; }
+.receipt { position: relative; border-radius: 8px; max-width: 780px; margin-inline: auto; background: #fbfbf8; color: #15160f; padding: clamp(24px, 5vw, 56px); border: 1px solid rgba(21, 22, 15, 0.14); overflow: hidden; }
 .r-head { display: flex; justify-content: space-between; gap: 20px; align-items: start; padding-bottom: 24px; border-bottom: 2px solid #15160f; }
 .r-head > div:first-child { display: flex; gap: 14px; align-items: center; }
 .r-head img { border-radius: 50%; }

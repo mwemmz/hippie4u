@@ -299,6 +299,15 @@
     writeJSON(ORDERS_KEY, list.slice(0, 10));
   }
 
+  /* Home: nav sits clear over the hero photo, then turns solid once you scroll. */
+  function initNav() {
+    var nav = $('.nav');
+    if (!nav || !document.body.classList.contains('home')) return;
+    var f = function () { nav.classList.toggle('solid', window.scrollY > 40); };
+    f(); window.addEventListener('scroll', f, { passive: true });
+  }
+  initNav();
+
   /* ---------- boot ---------- */
   var ready = fetch('assets/data/catalog.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error('catalog'); return r.json(); })
