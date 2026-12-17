@@ -684,3 +684,10 @@ input, select, textarea { font-size: max(16px, 1em); }
   .slide-wide .cover-ctas { gap: 10px; }
   .slide-wide::after { background: linear-gradient(to top, rgba(18, 14, 9, 0.88) 0%, rgba(18, 14, 9, 0.6) 40%, rgba(18, 14, 9, 0.05) 62%, rgba(18, 14, 9, 0.25) 100%); }
 }
+
+/* Phones: let the photograph lead. Headline and one button only */
+@media (max-width: 899px) {
+  .slide-wide .slide-copy .kicker, .slide-wide .slide-copy .dek, .slide-wide .cover-ctas .btn-ghost { display: none; }
+  .slide-wide .slide-inner { padding-bottom: max(44px, env(safe-area-inset-bottom)); }
+  .slide-wide::after { background: linear-gradient(to top, rgba(18, 14, 9, 0.7) 0%, rgba(18, 14, 9, 0.3) 28%, rgba(18, 14, 9, 0) 50%, rgba(18, 14, 9, 0.2) 100%); }
+}
