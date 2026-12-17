@@ -337,6 +337,31 @@
   }
   initNav();
 
+  /* Shop by piece: the photograph follows the name you point at; it also turns by itself until you do. */
+  function initReel() {
+    var r = $('[data-reel]');
+    if (!r) return;
+    var imgs = $$('.reel-stage img', r), items = $$('.reel-item', r), cur = 0, timer = null, still = false;
+    function set(i) {
+      cur = i;
+      imgs.forEach(function (im, k) { im.classList.toggle('on', k === i); });
+      items.forEach(function (it, k) { it.classList.toggle('on', k === i); });
+    }
+    function stop() { still = true; clearInterval(timer); timer = null; }
+    function play() {
+      if (still || timer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      timer = setInterval(function () { set((cur + 1) % items.length); }, 3800);
+    }
+    items.forEach(function (it, k) {
+      it.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { stop(); set(k); } });
+      it.addEventListener('focus', function () { stop(); set(k); });
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { if (en[0].isIntersecting) play(); else { clearInterval(timer); timer = null; } }, { threshold: 0.35 }).observe(r);
+    } else play();
+  }
+  initReel();
+
   /* ---------- boot ---------- */
   var ready = fetch('assets/data/catalog.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error('catalog'); return r.json(); })
